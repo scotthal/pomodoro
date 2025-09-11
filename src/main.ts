@@ -10,8 +10,6 @@ type TimerState = {
   durationMillis: number;
 };
 
-const timerState = initializeTimer(content, 7 * 1000);
-
 function formatMillis(millis: number): string {
   if (millis < 0) {
     millis = 0;
@@ -42,4 +40,5 @@ function updateTimer(timerElement: HTMLElement, timerState: TimerState) {
   }
 }
 
-setTimeout(updateTimer, 100, content, timerState);
+const timerState = initializeTimer(timerElement, 7 * 1000);
+setTimeout(updateTimer, 100, timerElement, timerState);
